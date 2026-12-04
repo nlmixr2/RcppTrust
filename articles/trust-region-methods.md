@@ -312,12 +312,12 @@ Rcpp::NumericMatrix fit_many(SEXP ptrTable, int nStarts) {
 Rcpp::sourceCpp(code = cpp_code)
 head(fit_many(RcppTrust:::.RcppTrustPtr(), 16L))
 #>      newuoa_x1 newuoa_feval steihaug_x1 steihaug_iter
-#> [1,] 0.9999998          257           1            27
-#> [2,] 1.0000000          259           1            43
-#> [3,] 0.9999999          262           1            36
-#> [4,] 1.0000000          285           1            30
-#> [5,] 0.9999996          282           1            29
-#> [6,] 0.9999999          298           1            32
+#> [1,] 0.9999994          274           1            27
+#> [2,] 1.0000006          299           1            43
+#> [3,] 1.0000000          285           1            36
+#> [4,] 0.9999995          314           1            30
+#> [5,] 1.0000000          321           1            29
+#> [6,] 1.0000000          263           1            32
 ```
 
 Every call inside the loop gets its own options, result and workspace,
