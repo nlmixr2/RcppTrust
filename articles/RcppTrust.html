@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">RcppTrust</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,7 +65,7 @@
 Fidler</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/nlmixr2/RcppTrust/blob/v0.2.1/vignettes/RcppTrust.Rmd" class="external-link"><code>vignettes/RcppTrust.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/nlmixr2/RcppTrust/blob/v0.2.0/vignettes/RcppTrust.Rmd" class="external-link"><code>vignettes/RcppTrust.Rmd</code></a></small>
       <div class="d-none name"><code>RcppTrust.Rmd</code></div>
     </div>
 
@@ -250,8 +250,8 @@ in C++, and that saving grows with the number of parameters.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">mb_small</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
 <span><span class="co">#&gt;       expr      min       lq      mean    median       uq      max neval</span></span>
-<span><span class="co">#&gt;      trust 2108.034 2145.003 2309.9807 2177.1930 2217.177 4044.758    50</span></span>
-<span><span class="co">#&gt;  RcppTrust  808.679  835.229  857.3365  845.8685  871.095 1010.075    50</span></span></code></pre></div>
+<span><span class="co">#&gt;      trust 2097.597 2137.361 2326.4275 2160.1885 2211.670 4273.049    50</span></span>
+<span><span class="co">#&gt;  RcppTrust  805.009  834.735  862.4272  852.5525  880.601 1004.010    50</span></span></code></pre></div>
 <p>A larger problem – the restricted-domain log-barrier objective from
 <code><a href="https://rdrr.io/pkg/trust/man/trust.html" class="external-link">?trust::trust</a></code>’s second example, at <code>d = 30</code>
 parameters instead of 5 – makes the per-iteration bookkeeping cost
@@ -288,8 +288,8 @@ above:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">mb_large</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
 <span><span class="co">#&gt;       expr      min       lq     mean   median       uq      max neval</span></span>
-<span><span class="co">#&gt;      trust 5276.035 5335.326 6005.410 5613.881 6796.814 7031.983    30</span></span>
-<span><span class="co">#&gt;  RcppTrust  901.412  943.411 1166.198 1062.903 1137.784 4773.138    30</span></span></code></pre></div>
+<span><span class="co">#&gt;      trust 5184.476 5285.994 5943.826 5487.681 6770.139 6929.596    30</span></span>
+<span><span class="co">#&gt;  RcppTrust  908.913  939.921 1174.015 1079.751 1160.391 4679.595    30</span></span></code></pre></div>
 <p>On this machine, <code><a href="../reference/trust.html">RcppTrust::trust()</a></code> comes out roughly 2x
 faster on the 2-parameter problem and roughly 4-5x faster on the
 30-parameter one, despite taking <em>more</em> per-iteration R/C++ round

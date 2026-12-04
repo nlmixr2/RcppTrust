@@ -29,16 +29,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/nlmixr2/RcppTrust/blob/v0.2.1/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/nlmixr2/RcppTrust/blob/v0.2.0/DESCRIPTION)
 
 Geyer CJ, Fidler M, Powell MJD (2026). *RcppTrust: Thread-Safe C++ Trust
-Region Optimizers*. R package version 0.2.1,
+Region Optimizers*. R package version 0.2.0,
 <https://github.com/nlmixr2/RcppTrust/>.
 
     @Manual{,
       title = {RcppTrust: Thread-Safe C++ Trust Region Optimizers},
       author = {Charles J. Geyer and Matthew Fidler and Michael J. D. Powell},
       year = {2026},
-      note = {R package version 0.2.1},
+      note = {R package version 0.2.0},
       url = {https://github.com/nlmixr2/RcppTrust/},
     }

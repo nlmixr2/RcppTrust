@@ -1,36 +1,5 @@
 # Changelog
 
-## RcppTrust 0.2.1
-
-CRAN release: 2026-10-31
-
-- Errors raised inside the R callbacks of
-  [`bobyqa()`](../reference/bobyqa.md),
-  [`newuoa()`](../reference/newuoa.md) and
-  [`steihaug()`](../reference/steihaug.md) are again reported unchanged
-  on clang/libc++ builds (CRAN’s fedora-clang check showed “c++
-  exception (unknown reason)”). The error is now stored by value and
-  re-thrown afresh instead of going through `std::exception_ptr`
-  ([\#3](https://github.com/nlmixr2/RcppTrust/issues/3)).
-
-- The OpenMP thread-safety tests use at most 2 threads and respect
-  `OMP_THREAD_LIMIT`, so CRAN no longer sees “OMP: Warning
-  [\#96](https://github.com/nlmixr2/RcppTrust/issues/96): Cannot form a
-  team” ([\#3](https://github.com/nlmixr2/RcppTrust/issues/3)).
-
-- The
-  [`bobyqa()`](../reference/bobyqa.md)/[`newuoa()`](../reference/newuoa.md)
-  vs. ‘minqa’ comparison tests compare the permutation-invariant
-  chebyquad solutions as a set on platforms without bitwise agreement,
-  fixing a test failure on CRAN’s linux-arm64 check where the
-  FMA-contracted ‘minqa’ build reached the same minimum with two
-  coordinates swapped.
-
-- The NEWUOA `ierr = 3` test is skipped when R lacks long double
-  support, since its rounding path depends on
-  [`sum()`](https://rdrr.io/r/base/sum.html) accumulating in long double
-  (CRAN’s noLD check).
-
 ## RcppTrust 0.2.0
 
 CRAN release: 2026-10-27
