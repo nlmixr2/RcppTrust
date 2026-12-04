@@ -135,8 +135,11 @@ non-exported and reached from tests via `RcppTrust:::`.
   with `skip_if_not_installed("trust")` / `skip_if_not_installed("minqa")`
   since these are only in Suggests.
 - Thread-safety tests compare sequential vs. OpenMP results for exact
-  equality; the multi-thread assertion is behind `skip_on_cran()` and
-  skips when OpenMP is unavailable.
+  equality. They are wholly behind `skip_on_cran()`: any OpenMP team
+  leaves libgomp threads whose TLS valgrind reports as "possibly lost"
+  (CRAN valgrindExtra). They also skip when OpenMP is unavailable.
+- Never assert on results that depend on rounding at extreme magnitudes
+  on CRAN: valgrind changes floating-point results.
 - Keep tests deterministic across platforms (macOS/Windows/Linux all
   run in CI).
 

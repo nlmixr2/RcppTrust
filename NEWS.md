@@ -1,3 +1,14 @@
+# RcppTrust 0.2.2
+
+* The test of NEWUOA's "failed to reduce q" exit (`ierr = 3`) is now skipped
+  on CRAN. That exit depends on floating-point rounding at huge magnitudes,
+  which differs under valgrind (CRAN's valgrindExtra check).
+
+* The OpenMP thread-safety stress tests are now skipped on CRAN. Starting an
+  OpenMP team leaves libgomp's worker threads alive, and valgrind reported
+  their thread-local storage as "possibly lost". Only these test-only
+  helpers start threads; the solvers themselves never use OpenMP.
+
 # RcppTrust 0.2.1
 
 * Errors raised inside the R callbacks of `bobyqa()`, `newuoa()` and

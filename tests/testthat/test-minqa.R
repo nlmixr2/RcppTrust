@@ -150,6 +150,8 @@ test_that("extra arguments and names are passed to fn", {
 })
 
 test_that("bobyqa/newuoa C cores give identical results across OpenMP threads", {
+  # Off CRAN: libgomp threads trip valgrindExtra (see NEWS 0.2.2).
+  skip_on_cran()
   for (solver in c("bobyqa", "newuoa")) {
     res <- RcppTrust:::solver_openmp_stress_test(solver, 6L, 64L, 2L)
     expect_true(res$identical)
@@ -195,13 +197,18 @@ test_that("minqa R wrapper argument handling", {
                  "adjusted to nearest bound")
   expect_output(bobyqa(c(1, 2), fr, 0, 4, control = list(iprint = 7)),
                 "At return")
-  if (bitwise) {
-    # An unbounded linear objective ends in the ierr = 3 exit only through
-    # rounding at huge magnitudes, which is x86_64-specific.
-    r <- newuoa(c(1, 1, 1), function(x) sum(x), control = list(npt = 5))
-    expect_equal(r$ierr, 3)
-    expect_match(r$msg, "failed to reduce q")
-  }
+})
+
+test_that("newuoa reports the ierr = 3 exit", {
+  # An unbounded linear objective ends in the ierr = 3 exit only through
+  # rounding at huge magnitudes. That is x86_64-specific and also changes
+  # under valgrind (CRAN's valgrindExtra check gets ierr = 0), so this
+  # stays off CRAN.
+  skip_on_cran()
+  skip_if_not(bitwise)
+  r <- newuoa(c(1, 1, 1), function(x) sum(x), control = list(npt = 5))
+  expect_equal(r$ierr, 3)
+  expect_match(r$msg, "failed to reduce q")
 })
 
 test_that("minqa C entry points reject bad input and report callback failures", {

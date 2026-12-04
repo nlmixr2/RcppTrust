@@ -1,5 +1,10 @@
 ### R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 0 notes
 
-* This release adds the Steihaug, BOBYQA and NEWUOA optimizers and changes the license to GPL-2 (see NEWS.md).
+* This release fixes the 'valgrindExtra' additional issue: a test that relied
+  on floating-point rounding at huge magnitudes (NEWUOA's `ierr = 3` exit)
+  gave a different result under valgrind. It is now skipped on CRAN.
+
+* It also removes the valgrind "possibly lost" report from libgomp thread
+  creation: the OpenMP stress tests (test-only code) are now skipped on CRAN.
