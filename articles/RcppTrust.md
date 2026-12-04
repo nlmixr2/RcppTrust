@@ -150,8 +150,8 @@ mb_small <- microbenchmark(
 print(mb_small)
 #> Unit: microseconds
 #>       expr      min       lq      mean    median       uq      max neval
-#>      trust 1383.270 1413.925 1632.1514 1446.1340 1517.520 3859.307    50
-#>  RcppTrust  606.103  634.775  663.0719  658.1805  684.239  812.861    50
+#>      trust 2108.034 2145.003 2309.9807 2177.1930 2217.177 4044.758    50
+#>  RcppTrust  808.679  835.229  857.3365  845.8685  871.095 1010.075    50
 ```
 
 A larger problem – the restricted-domain log-barrier objective from
@@ -180,9 +180,9 @@ r2 <- RcppTrust::trust(barrier_objfun, rep(0, d), 1, 100)
 # same solution, different number of steps to get there (see above)
 c(trust_iterations = r1$iterations, RcppTrust_iterations = r2$iterations)
 #>     trust_iterations RcppTrust_iterations 
-#>                   28                   16
+#>                   29                   16
 max(abs(r1$argument - r2$argument))
-#> [1] 3.988532e-12
+#> [1] 9.281464e-13
 
 mb_large <- microbenchmark(
   trust = trust::trust(barrier_objfun, rep(0, d), 1, 100),
@@ -191,9 +191,9 @@ mb_large <- microbenchmark(
 )
 print(mb_large)
 #> Unit: microseconds
-#>       expr      min       lq      mean    median       uq      max neval
-#>      trust 3991.634 4036.111 4726.0101 4469.0600 5227.204 8766.415    30
-#>  RcppTrust  695.907  754.954  838.6068  841.6085  902.704 1005.497    30
+#>       expr      min       lq     mean   median       uq      max neval
+#>      trust 5276.035 5335.326 6005.410 5613.881 6796.814 7031.983    30
+#>  RcppTrust  901.412  943.411 1166.198 1062.903 1137.784 4773.138    30
 ```
 
 On this machine, [`RcppTrust::trust()`](../reference/trust.md) comes out

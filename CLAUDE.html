@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">RcppTrust</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,7 +33,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="logo.png" class="logo" alt=""><h1>CLAUDE.md</h1>
-      <small class="dont-index">Source: <a href="https://github.com/nlmixr2/RcppTrust/blob/main/CLAUDE.md" class="external-link"><code>CLAUDE.md</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/nlmixr2/RcppTrust/blob/v0.2.1/CLAUDE.md" class="external-link"><code>CLAUDE.md</code></a></small>
     </div>
 
 <div id="claudemd" class="section level1">
@@ -158,8 +158,7 @@
 <h2 id="testing-conventions">Testing Conventions<a class="anchor" aria-label="anchor" href="#testing-conventions"></a></h2>
 <ul><li>testthat edition 3; files in <code>tests/testthat/</code> named by solver or feature (<code>test-minqa.R</code>, <code>test-steihaug.R</code>, <code>test-rosenbrock.R</code>, <code>test-hard-hard.R</code>, <code>test-subproblem-unit.R</code>, <code>test-c-objfun-threadsafety.R</code>, …).</li>
 <li>Behavior is checked against the reference packages: guard comparisons with <code>skip_if_not_installed("trust")</code> / <code>skip_if_not_installed("minqa")</code> since these are only in Suggests.</li>
-<li>Thread-safety tests compare sequential vs. OpenMP results for exact equality. They are wholly behind <code>skip_on_cran()</code>: any OpenMP team leaves libgomp threads whose TLS valgrind reports as “possibly lost” (CRAN valgrindExtra). They also skip when OpenMP is unavailable.</li>
-<li>Never assert on results that depend on rounding at extreme magnitudes on CRAN: valgrind changes floating-point results.</li>
+<li>Thread-safety tests compare sequential vs. OpenMP results for exact equality; the multi-thread assertion is behind <code>skip_on_cran()</code> and skips when OpenMP is unavailable.</li>
 <li>Keep tests deterministic across platforms (macOS/Windows/Linux all run in CI).</li>
 </ul></div>
 <div class="section level2">
