@@ -20,6 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      # Run the skip_on_cran() tests (OpenMP stress, NEWUOA ierr = 3) so
+      # their code paths still count toward coverage.
+      NOT_CRAN: true
 
     steps:
       - uses: actions/checkout@v4

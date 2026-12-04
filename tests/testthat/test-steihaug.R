@@ -79,6 +79,8 @@ test_that("infinite trial values are rejected, not accepted", {
 })
 
 test_that("steihaug C core gives identical results across OpenMP threads", {
+  # Off CRAN: libgomp threads trip valgrindExtra (see NEWS 0.2.2).
+  skip_on_cran()
   for (solver in c("steihaug", "steihaug_hessvec")) {
     res <- RcppTrust:::solver_openmp_stress_test(solver, 8L, 64L, 2L)
     expect_true(res$identical)
